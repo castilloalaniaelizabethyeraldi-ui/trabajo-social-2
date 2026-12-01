@@ -1,0 +1,95 @@
+
+<section id="conjugador" class="section">
+  <div class="card">
+    <h2>Conjugador de verbos en aimara</h2>
+    <p>Ejemplo gramatical: verbo ANATAÑA (jugar).</p>
+
+    <label>Selecciona el tiempo verbal</label>
+    <select id="tiempoAimara" onchange="mostrarConjugacion()">
+      <option value="remoto">Pasado no experimentado o remoto</option>
+      <option value="cercano">Pasado experimentado o cercano</option>
+      <option value="presente">Tiempo presente</option>
+      <option value="futuro">Tiempo futuro</option>
+    </select>
+
+    <label>Selecciona la persona</label>
+    <select id="personaAimara" onchange="mostrarConjugacion()">
+      <option value="Naya">Naya (Yo)</option>
+      <option value="Juma">Juma (Tú)</option>
+      <option value="Jupa">Jupa (Él/Ella)</option>
+      <option value="Jiwasa">Jiwasa (Nosotros inclusivo)</option>
+    </select>
+
+    <div id="resultadoConjugacion" class="result">
+      Selecciona el tiempo verbal y la persona.
+    </div>
+  </div>
+</section>
+
+<script>
+const conjugaciones = {
+  remoto: {
+    Naya: ["Nayax amparajamp anatäytaytha.",
+           "Yo habría jugado con mi mano."],
+    Juma: ["Jumax kayumamp anatätayta.",
+           "Tú habrías jugado con tu pie."],
+    Jupa: ["Jupax amparapamp anatäytayna.",
+           "Él/ella habría jugado con su mano."]
+  },
+  cercano: {
+    Naya: ["Nayax amparajamp anatäyatha.",
+           "Yo jugué con mi mano."],
+    Juma: ["Jumax kayumamp anatäyta.",
+           "Tú jugaste con tu pie."],
+    Jupa: ["Jupax amparapamp anatäyna.",
+           "Él/ella jugó con su mano."]
+  },
+  presente: {
+    Naya: ["Nayax amparajamp anattha.",
+           "Yo juego con mi mano."],
+    Juma: ["Jumax kayumamp anatta.",
+           "Tú juegas con tu pie."],
+    Jupa: ["Jupax amparapamp anati.",
+           "Él/ella juega con su mano."],
+    Jiwasa: ["Jiwasax amparanakasamp anattana.",
+             "Nosotros jugamos con nuestras manos."]
+  },
+  futuro: {
+    Naya: ["Nayax amparajamp anatä.",
+           "Yo jugaré con mi mano."],
+    Juma: ["Jumax kayumamp anatäta.",
+           "Tú jugarás con tu pie."],
+    Jupa: ["Jupax amparapamp anatäni.",
+           "Él/ella jugará con su mano."],
+    Jiwasa: ["Jiwasax amparanakasamp anatañäni.",
+             "Nosotros jugaremos con nuestras manos."]
+  }
+};
+
+function mostrarConjugacion() {
+  const tiempo = document.getElementById("tiempoAimara").value;
+  const persona = document.getElementById("personaAimara").value;
+  const datos = conjugaciones[tiempo][persona];
+  const resultado = document.getElementById("resultadoConjugacion");
+
+  if (!datos) {
+    resultado.innerHTML =
+      "<h3>Conjugación no disponible</h3>" +
+      "<p>Esta persona no tiene un ejemplo registrado para este tiempo verbal.</p>";
+    return;
+  }
+
+  resultado.innerHTML = `
+    <h3>Oración en aimara</h3>
+    <h2>${datos[0]}</h2>
+    <p><strong>Traducción al español:</strong></p>
+    <p>${datos[1]}</p>
+    <button class="action"
+      onclick="navigator.clipboard.writeText(${JSON.stringify(datos[0])})">
+      COPIAR ORACIÓN
+    </button>
+  `;
+}
+
+mostrarConjugacion();
+</script>
